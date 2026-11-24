@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net"><diagram id="most-er" name="Мост ER"><mxGraphModel dx="1200" dy="810" grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="users" value="users
+PK id INTEGER
+login TEXT UNIQUE NOCASE
+display_name TEXT NOT NULL
+pass_hash TEXT NOT NULL
+role CHECK operator | manager" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontFamily=Consolas;fontSize=13;fillColor=#ffffff;strokeColor=#0b7168;" vertex="1" parent="1"><mxGeometry x="35" y="55" width="300" height="205" as="geometry"/></mxCell><mxCell id="sessions" value="sessions
+PK token_hash TEXT
+FK user_id → users.id
+csrf TEXT NOT NULL
+expires INTEGER NOT NULL" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontFamily=Consolas;fontSize=13;fillColor=#ffffff;strokeColor=#0b7168;" vertex="1" parent="1"><mxGeometry x="440" y="55" width="300" height="175" as="geometry"/></mxCell><mxCell id="clients" value="clients
+PK id INTEGER
+code TEXT UNIQUE DEMO-*
+label TEXT NOT NULL" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontFamily=Consolas;fontSize=13;fillColor=#ffffff;strokeColor=#0b7168;" vertex="1" parent="1"><mxGeometry x="855" y="55" width="300" height="145" as="geometry"/></mxCell><mxCell id="categories" value="categories
+PK id INTEGER
+code TEXT UNIQUE
+title TEXT NOT NULL
+target_hours INTEGER &gt; 0" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontFamily=Consolas;fontSize=13;fillColor=#ffffff;strokeColor=#0b7168;" vertex="1" parent="1"><mxGeometry x="35" y="400" width="300" height="175" as="geometry"/></mxCell><mxCell id="requests" value="requests
+PK id INTEGER AUTOINCREMENT
+title, description NOT NULL
+FK client_id → clients.id
+FK category_id → categories.id
+FK assignee_id → users.id (NULL)
+FK created_by → users.id
+status / priority / channel CHECK
+created_at / updated_at / due_at
+resolved_at / resolution (CHECK)
+archived_from CHECK
+version INTEGER ≥ 1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontFamily=Consolas;fontSize=13;fillColor=#ffffff;strokeColor=#0b7168;" vertex="1" parent="1"><mxGeometry x="440" y="325" width="330" height="385" as="geometry"/></mxCell><mxCell id="events" value="events
+PK id INTEGER AUTOINCREMENT
+FK request_id → requests.id (NULL)
+FK actor_id → users.id
+action CHECK enum
+reason TEXT NOT NULL
+changes_json valid JSON
+created_at INTEGER NOT NULL" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontFamily=Consolas;fontSize=13;fillColor=#ffffff;strokeColor=#0b7168;" vertex="1" parent="1"><mxGeometry x="855" y="385" width="300" height="265" as="geometry"/></mxCell><mxCell id="edge0" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=ERmany;startArrow=ERone;fontSize=11;strokeColor=#789b96;" edge="1" parent="1" source="users" target="sessions"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=ERmany;startArrow=ERone;fontSize=11;strokeColor=#789b96;" edge="1" parent="1" source="clients" target="requests"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=ERmany;startArrow=ERone;fontSize=11;strokeColor=#789b96;" edge="1" parent="1" source="categories" target="requests"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="1 : N (author / assignee)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=ERmany;startArrow=ERone;fontSize=11;strokeColor=#789b96;" edge="1" parent="1" source="users" target="requests"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=ERmany;startArrow=ERone;fontSize=11;strokeColor=#789b96;" edge="1" parent="1" source="requests" target="events"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="1 : N (actor)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=ERmany;startArrow=ERone;fontSize=11;strokeColor=#789b96;" edge="1" parent="1" source="users" target="events"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
