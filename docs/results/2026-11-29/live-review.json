@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "url": "http://127.0.0.1:3317",
+  "entryPoint": "node server.mjs (temporary 3317 test service)",
+  "browser": "159.0.8154.6",
+  "shots": [
+    {
+      "name": "01-login.png",
+      "label": "Отдельный вход",
+      "url": "http://127.0.0.1:3317/login",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "02-queue.png",
+      "label": "Очередь оператора",
+      "url": "http://127.0.0.1:3317/queue",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "03-request.png",
+      "label": "Карточка и история",
+      "url": "http://127.0.0.1:3317/requests/3",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "04-create.png",
+      "label": "Создание вымышленного обращения",
+      "url": "http://127.0.0.1:3317/requests/new",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "05-overview.png",
+      "label": "Сводка руководителя",
+      "url": "http://127.0.0.1:3317/overview",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "06-audit.png",
+      "label": "Журнал событий",
+      "url": "http://127.0.0.1:3317/audit?action=&page=1&pageSize=16",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "09-archive.png",
+      "label": "Архив: единая панель фильтров",
+      "url": "http://127.0.0.1:3317/archive",
+      "viewport": "1601×973"
+    },
+    {
+      "name": "07-tablet.png",
+      "label": "Очередь на планшетном размере",
+      "url": "http://127.0.0.1:3317/queue",
+      "viewport": "1024×900"
+    },
+    {
+      "name": "08-mobile.png",
+      "label": "Мобильная очередь",
+      "url": "http://127.0.0.1:3317/queue",
+      "viewport": "390×844 touch"
+    }
+  ],
+  "errors": [],
+  "data": "All names and client codes are fictional seeded demo data; no mutation requests were submitted."
+}

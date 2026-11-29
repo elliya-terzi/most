@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "browser": "159.0.8154.6",
+  "checks": [
+    "Queue: combined filters, assignee, sort, page size, Enter/focus, URL/refresh, guide/back, detail return and page clamping.",
+    "Request drafts: navigation/reload, duplicate create submission produces one request, concurrent edit409 retains title/reason.",
+    "Actions: cancel/reopen preserves reason, duplicate claim creates one event, comments append to timeline.",
+    "Manager: empty journal, audit page clamp/reset, archive excludes queue-only filters, independent reset/navigation, restore/archive.",
+    "1601/1024/768/390/360: queue/archive/journal alignment, 43–44px controls, no overflow; mobile hidden nav inert and backdrop, journal field labels.",
+    "Error503 retry keeps applied filters; recovery uses actual API."
+  ],
+  "alignment": [
+    {
+      "path": "/queue",
+      "width": 1601,
+      "inputBottom": 585.09375,
+      "buttonBottom": 585.09375,
+      "height": 44
+    },
+    {
+      "path": "/archive",
+      "width": 1601,
+      "inputBottom": 413.5,
+      "buttonBottom": 413.5,
+      "height": 44
+    },
+    {
+      "path": "/audit",
+      "width": 1601,
+      "inputBottom": 413.5,
+      "buttonBottom": 413.5,
+      "height": 44
+    },
+    {
+      "path": "dialog",
+      "width": 1601,
+      "heights": [
+        44,
+        44
+      ]
+    },
+    {
+      "path": "dialog",
+      "width": 390,
+      "heights": [
+        44,
+        44
+      ]
+    }
+  ],
+  "errors": [],
+  "productionDatabaseTouched": false
+}

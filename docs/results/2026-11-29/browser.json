@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "browser": "159.0.8154.6",
+  "viewports": [
+    "1440×1000",
+    "1280×900",
+    "390×844 touch",
+    "360×1000",
+    "768×1000",
+    "1024×1000"
+  ],
+  "checks": [
+    "Login validation and wrong password; operator navigation; 8-row pagination; Unicode search, empty/reset state and keyboard filter navigation.",
+    "Create/edit inline validation, safe text rendering, reason-required audit, lifecycle and required resolution; data survives reload.",
+    "Server-enforced manager sections, reassignment and operator read-only, reopen, archive/restore with preserved history, overview and event filter.",
+    "Server error state and retry control displayed (503 simulated in browser route).",
+    "Mobile 390×844 touch: queue, menu/Escape, creation, detail. Additional 360/768/1024 widths: queue, summary, form and detail fit."
+  ],
+  "errors": [],
+  "productionDatabaseTouched": false
+}
